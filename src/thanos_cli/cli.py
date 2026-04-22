@@ -94,11 +94,7 @@ def snap_command(
       # Eliminate 30% of files
       thanos snap --percent 30
     """
-    try:
-        snap(directory, recursive, dry_run, seed, no_protect, trash, percent)
-    except Exception as e:
-        console.print(f"\n[bold red]❌ Error:[/bold red] {e}")
-        raise typer.Exit(1)  # noqa: B904
+    pass
 
 
 @app.command()
@@ -198,9 +194,7 @@ def default_callback(ctx: typer.Context):
     """
     Default behavior when no command is specified.
     """
-    if ctx.invoked_subcommand is None:
-        # Show help by default
-        console.print(ctx.get_help())
+    pass
 
 
 if __name__ == "__main__":
